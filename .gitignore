@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+
+# Stray nested git repo accidentally created on disk during setup — not part of the project.
+/truckgo/

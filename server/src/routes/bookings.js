@@ -47,6 +47,9 @@ router.post('/', authMiddleware, requireRole('customer'), (req, res) => {
   ) {
     return res.status(400).json({ error: 'Missing or invalid booking fields' });
   }
+  if (notes && String(notes).length > 500) {
+    return res.status(400).json({ error: 'Notes must be 500 characters or fewer' });
+  }
 
   const distance_km = Math.round(haversineKm(pickup_lat, pickup_lng, dropoff_lat, dropoff_lng) * 100) / 100;
   const price = estimatePrice(truck_type, distance_km);

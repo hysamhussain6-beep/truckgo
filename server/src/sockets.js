@@ -34,13 +34,14 @@ function setupSockets(io) {
 
     socket.on('send_message', ({ bookingId, text }) => {
       if (!currentUser || !text || !text.trim()) return;
+      const trimmed = text.trim().slice(0, 1000);
       const booking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(bookingId);
       if (!booking) return;
       const isParty = currentUser.id === booking.customer_id || currentUser.id === booking.driver_id;
       if (!isParty) return;
       const info = db
         .prepare('INSERT INTO messages (booking_id, sender_id, text) VALUES (?,?,?)')
-        .run(bookingId, currentUser.id, text.trim());
+        .run(bookingId, currentUser.id, trimmed);
       const msg = db
         .prepare(
           `SELECT m.*, u.name as sender_name, u.role as sender_role FROM messages m
@@ -53,6 +54,7 @@ function setupSockets(io) {
     // Manual driver location push (e.g. driver drags marker or uses "share my location")
     socket.on('driver_location_manual', ({ bookingId, lat, lng }) => {
       if (!currentUser || currentUser.role !== 'driver') return;
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
       const booking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(bookingId);
       if (!booking || booking.driver_id !== currentUser.id) return;
       db.prepare('UPDATE bookings SET driver_lat = ?, driver_lng = ? WHERE id = ?').run(lat, lng, bookingId);
