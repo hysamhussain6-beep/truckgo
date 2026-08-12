@@ -55,24 +55,26 @@ export default function LoginScreen({ navigation }) {
             </Pressable>
           </View>
 
-          <View style={styles.demoBox}>
-            <Text style={styles.demoTitle}>Demo accounts</Text>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing(2) }}>
-              {DEMO_ACCOUNTS.map((d) => (
-                <Pressable
-                  key={d.email}
-                  onPress={() => {
-                    setEmail(d.email);
-                    setPassword(d.password);
-                  }}
-                  style={styles.demoChip}
-                >
-                  <Text style={styles.demoChipLabel}>{d.label}</Text>
-                  <Text style={styles.demoChipEmail}>{d.email}</Text>
-                </Pressable>
-              ))}
+          {__DEV__ && (
+            <View style={styles.demoBox}>
+              <Text style={styles.demoTitle}>Demo accounts</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing(2) }}>
+                {DEMO_ACCOUNTS.map((d) => (
+                  <Pressable
+                    key={d.email}
+                    onPress={() => {
+                      setEmail(d.email);
+                      setPassword(d.password);
+                    }}
+                    style={styles.demoChip}
+                  >
+                    <Text style={styles.demoChipLabel}>{d.label}</Text>
+                    <Text style={styles.demoChipEmail}>{d.email}</Text>
+                  </Pressable>
+                ))}
+              </View>
             </View>
-          </View>
+          )}
 
           <Pressable onPress={() => navigation.navigate('ServerSettings')} style={{ marginTop: spacing(6) }}>
             <Text style={[styles.link, { textAlign: 'center' }]}>Server settings</Text>

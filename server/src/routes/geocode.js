@@ -1,12 +1,22 @@
 const express = require('express');
 const fetch = require('node-fetch');
+const rateLimit = require('express-rate-limit');
 
 const router = express.Router();
+
+// Keeps our own server from hammering Nominatim's fair-use limits, and
+// prevents this proxy from being abused as an open geocoding relay.
+const geocodeLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
 
 // Simple proxy to OpenStreetMap Nominatim so the frontend can search addresses
 // without CORS issues. Demo use only — respects Nominatim's usage policy with
 // a custom User-Agent and light request rate from a single small app.
-router.get('/search', async (req, res) => {
+router.get('/search', geocodeLimiter, async (req, res) => {
   const q = req.query.q;
   if (!q || q.trim().length < 3) return res.json([]);
   try {

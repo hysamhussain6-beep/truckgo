@@ -80,25 +80,27 @@ export default function Login() {
         .
       </p>
 
-      <div className="mt-8 rounded-xl border border-dashed border-ink-200 p-4">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-400">Demo accounts</p>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {DEMO_ACCOUNTS.map((d) => (
-            <button
-              key={d.email}
-              type="button"
-              onClick={() => {
-                setEmail(d.email);
-                setPassword(d.password);
-              }}
-              className="rounded-lg bg-ink-50 px-3 py-2 text-left text-xs hover:bg-ink-100"
-            >
-              <div className="font-semibold text-ink-800">{d.label}</div>
-              <div className="text-ink-400">{d.email}</div>
-            </button>
-          ))}
+      {import.meta.env.DEV && (
+        <div className="mt-8 rounded-xl border border-dashed border-ink-200 p-4">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-400">Demo accounts</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {DEMO_ACCOUNTS.map((d) => (
+              <button
+                key={d.email}
+                type="button"
+                onClick={() => {
+                  setEmail(d.email);
+                  setPassword(d.password);
+                }}
+                className="rounded-lg bg-ink-50 px-3 py-2 text-left text-xs hover:bg-ink-100"
+              >
+                <div className="font-semibold text-ink-800">{d.label}</div>
+                <div className="text-ink-400">{d.email}</div>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
