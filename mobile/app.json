@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "TruckGo",
+    "slug": "truckgo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "truckgo",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a0b"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.truckgo.demo",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "TruckGo uses your location to set pickup points and to share your live position with customers while you're driving a job."
+      }
+    },
+    "android": {
+      "package": "com.truckgo.demo",
+      "adaptiveIcon": {
+        "backgroundColor": "#0a0a0b",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "TruckGo uses your location to set pickup points and to share your live position with customers while you're driving a job."
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+const express = require('express');
+const fetch = require('node-fetch');
+
+const router = express.Router();
+
+// Simple proxy to OpenStreetMap Nominatim so the frontend can search addresses
+// without CORS issues. Demo use only — respects Nominatim's usage policy with
+// a custom User-Agent and light request rate from a single small app.
+router.get('/search', async (req, res) => {
+  const q = req.query.q;
+  if (!q || q.trim().length < 3) return res.json([]);
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=0&limit=5&q=${encodeURIComponent(
+      q
+    )}`;
+    const resp = await fetch(url, {
+      headers: { 'User-Agent': 'TruckGo-Demo/1.0 (educational demo project)' },
+    });
+    if (!resp.ok) throw new Error(`Nominatim status ${resp.status}`);
+    const data = await resp.json();
+    const results = data.map((d) => ({
+      display_name: d.display_name,
+      lat: parseFloat(d.lat),
+      lng: parseFloat(d.lon),
+    }));
+    res.json(results);
+  } catch (e) {
+    console.error('Geocode error', e.message);
+    res.json([]); // fail soft — frontend allows manual lat/lng entry as fallback
+  }
+});
+
+module.exports = router;

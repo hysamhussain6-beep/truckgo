@@ -1,0 +1,8 @@
+**/node_modules/
+server/data/*.db
+server/data/*.db-*
+**/.env
+client/dist/
+mobile/.expo/
+mobile/.git/
+.DS_Store
