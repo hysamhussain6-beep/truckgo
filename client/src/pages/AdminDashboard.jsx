@@ -41,7 +41,6 @@ export default function AdminDashboard() {
   }
 
   const pending = drivers.filter((d) => d.status === 'pending');
-  const others = drivers.filter((d) => d.status !== 'pending');
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
@@ -189,29 +188,32 @@ function StatusPill({ status }) {
 
 function Table({ columns, rows, className = '' }) {
   return (
-    <div className={`overflow-x-auto rounded-xl border border-ink-100 ${className}`}>
-      <table className="w-full text-left text-sm">
-        <thead className="bg-ink-50 text-xs uppercase tracking-wide text-ink-400">
-          <tr>
-            {columns.map((c) => (
-              <th key={c} className="px-4 py-2 font-semibold">
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t border-ink-100">
-              {r.map((cell, j) => (
-                <td key={j} className="px-4 py-2">
-                  {cell}
-                </td>
+    <div className={className}>
+      <p className="mb-2 text-xs text-ink-400 sm:hidden">Swipe left to see more →</p>
+      <div className="-mx-4 overflow-x-auto sm:mx-0 sm:rounded-xl sm:border sm:border-ink-100">
+        <table className="w-full min-w-[560px] text-left text-sm sm:min-w-0">
+          <thead className="bg-ink-50 text-xs uppercase tracking-wide text-ink-400">
+            <tr>
+              {columns.map((c) => (
+                <th key={c} className="px-4 py-2 font-semibold">
+                  {c}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} className="border-t border-ink-100">
+                {r.map((cell, j) => (
+                  <td key={j} className="px-4 py-2">
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

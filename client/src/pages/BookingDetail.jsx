@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import StatusBadge, { STATUS_LABELS } from '../components/StatusBadge';
 import LiveMap from '../components/LiveMap';
 import ChatBox from '../components/ChatBox';
+import Spinner from '../components/Spinner';
 
 const TIMELINE = ['requested', 'accepted', 'en_route_pickup', 'picked_up', 'en_route_dropoff', 'delivered'];
 
@@ -94,7 +95,7 @@ export default function BookingDetail() {
     }
   }
 
-  if (!booking) return <div className="p-10 text-center text-ink-400">Loading…</div>;
+  if (!booking) return <Spinner />;
 
   const isCustomer = user.role === 'customer' && booking.customer_id === user.id;
   const isDriver = user.role === 'driver' && booking.driver_id === user.id;

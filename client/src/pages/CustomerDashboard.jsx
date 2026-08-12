@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api';
 import StatusBadge from '../components/StatusBadge';
+import Spinner from '../components/Spinner';
 
 export default function CustomerDashboard() {
   const [bookings, setBookings] = useState([]);
@@ -35,7 +36,7 @@ export default function CustomerDashboard() {
         </Link>
       </div>
 
-      {loading && <p className="mt-6 text-ink-400">Loading…</p>}
+      {loading && <Spinner />}
 
       {!loading && bookings.length === 0 && (
         <div className="mt-8 rounded-xl border border-dashed border-ink-200 p-10 text-center">

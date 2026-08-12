@@ -21,7 +21,7 @@ export function AuthProvider({ children }) {
       const res = await api.get('/auth/me');
       setUser(res.data.user);
       setDriverProfile(res.data.driverProfile);
-    } catch (e) {
+    } catch {
       localStorage.removeItem('truckgo_token');
       setUser(null);
       setDriverProfile(null);

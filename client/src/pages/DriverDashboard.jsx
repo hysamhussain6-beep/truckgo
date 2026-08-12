@@ -4,6 +4,7 @@ import api from '../api';
 import { getSocket } from '../socket';
 import { useAuth } from '../context/AuthContext';
 import StatusBadge from '../components/StatusBadge';
+import Spinner from '../components/Spinner';
 
 export default function DriverDashboard() {
   const { driverProfile, setDriverProfile, refreshMe } = useAuth();
@@ -77,7 +78,7 @@ export default function DriverDashboard() {
     }
   }
 
-  if (!driverProfile) return <div className="p-10 text-center text-ink-400">Loading…</div>;
+  if (!driverProfile) return <Spinner />;
 
   if (driverProfile.status === 'pending') {
     return (
@@ -140,7 +141,7 @@ export default function DriverDashboard() {
         ))}
       </div>
 
-      {loading && <p className="mt-6 text-ink-400">Loading…</p>}
+      {loading && <Spinner />}
 
       {!loading && tab === 'available' && (
         <div className="mt-6 space-y-3">
